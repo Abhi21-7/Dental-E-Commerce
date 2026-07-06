@@ -1,0 +1,39 @@
+import type { Metadata } from "next";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { ClerkProvider } from "@clerk/nextjs";
+import "./globals.css";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-geist-sans",
+});
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-heading",
+});
+
+export const metadata: Metadata = {
+  title: "Dental Equipments - Premium Dental Equipment Distributor",
+  description:
+    "Authorized distributor of dental units, equipment, and supplies. Best prices, guaranteed quality. Serving nationwide.",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <ClerkProvider>
+      <html
+        lang="en"
+        className={`${inter.variable} ${jakarta.variable} h-full antialiased`}
+      >
+        <body className="min-h-full flex flex-col font-sans">
+          {children}
+        </body>
+      </html>
+    </ClerkProvider>
+  );
+}

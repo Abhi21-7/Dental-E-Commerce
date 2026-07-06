@@ -1,0 +1,62 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        String   @id @default(cuid())
+  clerkId   String   @unique
+  name      String
+  email     String   @unique
+  phone     String?
+  clinicName String?
+  role      String   @default("user")
+  createdAt DateTime @default(now())
+
+  orders       Order[]
+  demoBookings DemoBooking[]
+}
+
+model Product {
+  id            String   @id @default(cuid())
+  name          String
+  originalPrice Float
+  promoPrice    Float
+  description   String
+  specs         Json
+  category      String
+  imageUrl      String
+  createdAt     DateTime @default(now())
+
+  orders       Order[]
+  demoBookings DemoBooking[]
+}
+
+model Order {
+  id             String   @id @default(cuid())
+  userId         String
+  productId      String
+  amount         Float
+  paymentStatus  String   @default("pending")
+  stripeSessionId String?
+  createdAt      DateTime @default(now())
+
+  user    User    @relation(fields: [userId], references: [id])
+  product Product @relation(fields: [productId], references: [id])
+}
+
+model DemoBooking {
+  id            String   @id @default(cuid())
+  userId        String
+  productId     String
+  scheduledDate DateTime
+  status        String   @default("pending")
+  createdAt     DateTime @default(now())
+
+  user    User    @relation(fields: [userId], references: [id])
+  product Product @relation(fields: [productId], references: [id])
+}
